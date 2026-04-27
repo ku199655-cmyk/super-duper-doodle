@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSCS 第五版 · 全章節重點整理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #faf7f2;
+  --surface:  #ffffff;
+  --surface2: #f5f0e8;
+  --border:   #e8e0d0;
+  --border2:  #d8cdb8;
+  --text:     #2c2318;
+  --text-dim: #a89880;
+  --text-mid: #6b5744;
+
+–d1: #c2611f;   /* 運動科學 — 深橙 */
+–d2: #9b6b9e;   /* 心理營養 — 柔紫 */
+–d3: #2e7d6b;   /* 測試評量 — 暖綠 */
+–d4: #b5472a;   /* 計畫設計 — 磚紅 */
+
+–accent:  #d4721a;
+–yellow:  #d4920a;
+–sidebar: #2c2318;
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Noto Sans TC’, sans-serif;
+font-weight: 400;
+}
+
+/* ── LAYOUT ── */
+.shell {
+display: grid;
+grid-template-columns: 260px 1fr;
+min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+background: var(–sidebar);
+position: sticky;
+top: 0;
+height: 100vh;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+scrollbar-width: thin;
+scrollbar-color: #4a3828 transparent;
+}
+
+.sidebar-top {
+padding: 2rem 1.5rem 1.25rem;
+border-bottom: 1px solid #3d2e20;
+}
+
+.logo-tag {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.58rem;
+color: #c2894a;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+margin-bottom: 0.6rem;
+}
+
+.logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.2rem;
+color: #f5ede0;
+line-height: 1;
+}
+
+.logo-sub {
+font-size: 0.7rem;
+color: #7a6050;
+margin-top: 0.5rem;
+line-height: 1.6;
+}
+
+.search-wrap {
+padding: 0.9rem 1.25rem;
+border-bottom: 1px solid #3d2e20;
+}
+
+.search-input {
+width: 100%;
+background: #3a2a1c;
+border: 1px solid #4d3824;
+color: #d8c8b0;
+padding: 0.5rem 0.75rem;
+border-radius: 6px;
+font-family: ‘Noto Sans TC’, sans-serif;
+font-size: 0.8rem;
+outline: none;
+transition: border-color 0.2s;
+}
+.search-input::placeholder { color: #5a4535; }
+.search-input:focus { border-color: #c2894a; }
+
+.nav-list { flex: 1; overflow-y: auto; padding: 0.5rem 0 1rem; }
+
+.domain-group { margin-bottom: 0.25rem; }
+
+.domain-label {
+padding: 0.75rem 1.25rem 0.3rem;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+display: flex;
+align-items: center;
+gap: 0.4rem;
+}
+
+.domain-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+.nav-item {
+display: flex;
+align-items: baseline;
+gap: 0.6rem;
+padding: 0.42rem 1.25rem;
+cursor: pointer;
+border-left: 2px solid transparent;
+transition: background 0.15s, border-color 0.15s;
+text-decoration: none;
+}
+
+.nav-item:hover { background: #3a2a1c; }
+.nav-item.active { background: #3a2a1c; border-left-color: #c2894a; }
+
+.nav-num {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.6rem;
+color: #5a4535;
+min-width: 20px;
+flex-shrink: 0;
+}
+
+.nav-title {
+font-size: 0.75rem;
+color: #9a7d65;
+line-height: 1.4;
+}
+
+.nav-item.active .nav-title { color: #d8c8b0; }
+.nav-item.active .nav-num { color: #c2894a; }
+
+.sidebar-footer {
+margin-top: auto;
+padding: 1rem 1.25rem;
+border-top: 1px solid #3d2e20;
+}
+
+.progress-label {
+display: flex;
+justify-content: space-between;
+font-size: 0.68rem;
+color: #5a4535;
+margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+height: 3px;
+background: #3a2a1c;
+border-radius: 2px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, #c2894a, #d4721a);
+border-radius: 2px;
+transition: width 0.5s ease;
+}
+
+/* ── MAIN ── */
+.main {
+height: 100vh;
+overflow-y: auto;
+scrollbar-width: thin;
+scrollbar-color: var(–border2) transparent;
+}
+
+/* HERO */
+.hero {
+padding: 3.5rem 3.5rem 2.5rem;
+border-bottom: 1px solid var(–border);
+background: linear-gradient(135deg, #fdf8f0 0%, #f8ede0 100%);
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+right: 0; top: 0;
+width: 300px; height: 100%;
+background: radial-gradient(ellipse at right, rgba(196,113,40,0.08) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.hero-tag {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.62rem;
+color: var(–accent);
+letter-spacing: 0.18em;
+text-transform: uppercase;
+margin-bottom: 0.9rem;
+}
+
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 4vw, 3.2rem);
+color: var(–text);
+line-height: 1.15;
+max-width: 600px;
+}
+
+.hero h1 span { color: var(–accent); }
+
+.hero p {
+margin-top: 0.9rem;
+color: var(–text-mid);
+font-size: 0.88rem;
+max-width: 520px;
+line-height: 1.8;
+font-weight: 300;
+}
+
+.hero-stats {
+display: flex;
+gap: 2.5rem;
+margin-top: 1.75rem;
+padding-top: 1.5rem;
+border-top: 1px solid var(–border);
+}
+
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+color: var(–accent);
+}
+
+.stat-label {
+font-size: 0.7rem;
+color: var(–text-dim);
+margin-top: 0.1rem;
+letter-spacing: 0.05em;
+}
+
+/* FILTER BAR */
+.filter-bar {
+padding: 0.9rem 3.5rem;
+border-bottom: 1px solid var(–border);
+display: flex;
+gap: 0.5rem;
+flex-wrap: wrap;
+position: sticky;
+top: 0;
+background: rgba(250,247,242,0.95);
+backdrop-filter: blur(8px);
+z-index: 10;
+}
+
+.filter-btn {
+padding: 0.35rem 0.9rem;
+border-radius: 999px;
+border: 1px solid var(–border2);
+background: transparent;
+color: var(–text-dim);
+font-family: ‘Noto Sans TC’, sans-serif;
+font-size: 0.76rem;
+cursor: pointer;
+transition: all 0.2s;
+}
+.filter-btn:hover { color: var(–text); border-color: var(–text-mid); }
+.filter-btn.active { background: var(–accent); color: #fff; border-color: var(–accent); font-weight: 500; }
+.filter-btn[data-d=“1”].active { background: var(–d1); border-color: var(–d1); }
+.filter-btn[data-d=“2”].active { background: var(–d2); border-color: var(–d2); }
+.filter-btn[data-d=“3”].active { background: var(–d3); border-color: var(–d3); }
+.filter-btn[data-d=“4”].active { background: var(–d4); border-color: var(–d4); }
+
+/* CHAPTERS AREA */
+.chapters-area { padding: 2rem 3.5rem 4rem; }
+
+.domain-section { margin-bottom: 3rem; }
+
+.domain-header {
+display: flex;
+align-items: center;
+gap: 0.9rem;
+margin-bottom: 1.25rem;
+padding-bottom: 0.75rem;
+border-bottom: 1px solid var(–border);
+}
+
+.domain-marker { width: 3px; height: 24px; border-radius: 2px; flex-shrink: 0; }
+.domain-name { font-family: ‘Playfair Display’, serif; font-size: 1.2rem; color: var(–text); }
+.domain-en { font-family: ‘JetBrains Mono’, monospace; font-size: 0.6rem; color: var(–text-dim); margin-top: 0.1rem; }
+.domain-count { margin-left: auto; font-size: 0.7rem; color: var(–text-dim); padding: 0.2rem 0.6rem; border: 1px solid var(–border); border-radius: 999px; }
+
+.chapters-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+gap: 0.9rem;
+}
+
+/* ── CARD ── */
+.card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 10px;
+overflow: hidden;
+cursor: pointer;
+transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+animation: fadeUp 0.4s ease both;
+}
+
+.card:hover {
+border-color: var(–border2);
+box-shadow: 0 4px 20px rgba(44,35,24,0.08);
+transform: translateY(-1px);
+}
+
+.card.expanded { grid-column: 1 / -1; }
+
+.card-header {
+padding: 1.1rem 1.3rem 0.9rem;
+display: flex;
+align-items: flex-start;
+gap: 0.9rem;
+}
+
+.card-num {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.62rem;
+font-weight: 500;
+padding: 0.22rem 0.5rem;
+border-radius: 4px;
+flex-shrink: 0;
+margin-top: 3px;
+}
+
+.card-title-wrap { flex: 1; }
+
+.card-title {
+font-size: 0.92rem;
+font-weight: 500;
+color: var(–text);
+line-height: 1.4;
+}
+
+.card-domain {
+font-size: 0.66rem;
+color: var(–text-dim);
+margin-top: 0.2rem;
+}
+
+.card-toggle {
+width: 24px; height: 24px;
+border-radius: 5px;
+background: var(–surface2);
+border: 1px solid var(–border);
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+font-size: 0.8rem;
+color: var(–text-dim);
+transition: all 0.2s;
+}
+
+.card.expanded .card-toggle {
+background: var(–accent);
+color: #fff;
+border-color: var(–accent);
+}
+
+.card-pills {
+padding: 0 1.3rem 0.9rem;
+display: flex;
+flex-wrap: wrap;
+gap: 0.3rem;
+}
+
+.pill {
+font-size: 0.65rem;
+padding: 0.18rem 0.5rem;
+border-radius: 999px;
+background: var(–surface2);
+color: var(–text-mid);
+border: 1px solid var(–border);
+font-family: ‘JetBrains Mono’, monospace;
+}
+
+/* CARD BODY */
+.card-body { display: none; border-top: 1px solid var(–border); }
+.card.expanded .card-body { display: block; }
+
+.card-body-inner {
+padding: 1.5rem 1.3rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+}
+
+.section-box {
+background: var(–surface2);
+border-radius: 8px;
+padding: 1rem 1.1rem;
+border: 1px solid var(–border);
+}
+
+.section-box.full { grid-column: 1 / -1; }
+
+.section-box h4 {
+font-size: 0.6rem;
+font-weight: 500;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–text-mid);
+margin-bottom: 0.7rem;
+display: flex;
+align-items: center;
+gap: 0.35rem;
+}
+
+.section-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+
+.section-box ul li {
+font-size: 0.82rem;
+color: var(–text-mid);
+line-height: 1.6;
+padding-left: 1rem;
+position: relative;
+font-weight: 300;
+}
+.section-box ul li::before { content:’·’; position:absolute; left:0; color:var(–text-dim); font-size:1rem; line-height:1.4; }
+
+/* exam */
+.exam-box { background: #fffbf5; border-color: #f0e0c8; }
+.exam-box h4 { color: var(–accent); }
+.exam-box ul li { color: var(–text); font-weight: 400; }
+.exam-box ul li::before { content:‘★’; color: var(–yellow); font-size: 0.6rem; top: 3px; }
+
+/* formula */
+.formula-box { background: #f5f8fc; border-color: #dde8f0; }
+.formula-box h4 { color: #2e5d8a; }
+.formula-box ul li {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 0.75rem;
+color: #2e5d8a;
+background: rgba(46,93,138,0.06);
+padding: 0.3rem 0.55rem;
+border-radius: 4px;
+border: 1px solid rgba(46,93,138,0.12);
+}
+.formula-box ul li::before { display:none; }
+
+/* mnemonic */
+.mnemonic-box {
+grid-column: 1/-1;
+background: linear-gradient(135deg, #fdf3e7, #fef9f0);
+border: 1px solid #f0d8b8;
+border-radius: 8px;
+padding: 1rem 1.1rem;
+}
+.mnemonic-box h4 { font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:var(–accent); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.35rem; }
+.mnemonic-text { font-family: ‘Playfair Display’, serif; font-size:0.95rem; color: var(–text); }
+
+/* clinical */
+.clinical-box { background: #f5fbf8; border-color: #cce8dc; }
+.clinical-box h4 { color: var(–d3); }
+.clinical-box ul li::before { content:‘⚕’; font-size:0.6rem; color:var(–d3); top:2px; }
+
+/* DOMAIN THEMING */
+.card[data-domain=“1”] .card-num { background: #fef0e4; color: var(–d1); }
+.card[data-domain=“2”] .card-num { background: #f5eef8; color: var(–d2); }
+.card[data-domain=“3”] .card-num { background: #eaf5f2; color: var(–d3); }
+.card[data-domain=“4”] .card-num { background: #fceee9; color: var(–d4); }
+
+/* READ */
+.card.read .card-title::after { content:’ ✓’; font-size:0.75rem; color: var(–d3); }
+
+/* READ BTN */
+.read-btn {
+padding: 0.32rem 0.85rem;
+border-radius: 6px;
+border: 1px solid var(–border2);
+background: var(–surface2);
+color: var(–text-dim);
+font-family: ‘Noto Sans TC’, sans-serif;
+font-size: 0.74rem;
+cursor: pointer;
+transition: all 0.2s;
+}
+.read-btn:hover { border-color: var(–accent); color: var(–accent); }
+.read-btn.done { background: #eaf5f0; border-color: #6abf99; color: #2e7d6b; }
+
+.card-footer {
+padding: 0.7rem 1.3rem 0.9rem;
+border-top: 1px solid var(–border);
+display: flex;
+align-items: center;
+gap: 0.6rem;
+}
+
+.card-footer span { font-size: 0.7rem; color: var(–text-dim); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity:0; transform:translateY(12px); }
+to   { opacity:1; transform:translateY(0); }
+}
+
+/* HIDDEN */
+.hidden { display: none !important; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(–border2); border-radius: 3px; }
+
+/* MOBILE */
+@media (max-width: 880px) {
+.shell { grid-template-columns: 1fr; }
+.sidebar { position: relative; height: auto; }
+.main { height: auto; }
+.hero { padding: 2rem 1.5rem; }
+.filter-bar, .chapters-area { padding-left: 1.5rem; padding-right: 1.5rem; }
+.chapters-grid { grid-template-columns: 1fr; }
+.card.expanded { grid-column: auto; }
+.card-body-inner { grid-template-columns: 1fr; }
+}
+</style>
+
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+
+<nav class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo-tag">// NSCA · 5th Edition</div>
+    <div class="logo">CSCS</div>
+    <div class="logo-sub">Essentials of Strength Training<br>& Conditioning 備考重點</div>
+  </div>
+
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="搜尋章節關鍵字...">
+  </div>
+
+  <div class="nav-list" id="navList"></div>
+
+  <div class="sidebar-footer">
+    <div class="progress-label">
+      <span>學習進度</span>
+      <span id="progressText">0 / 24</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+
+<main class="main">
+  <div class="hero">
+    <div class="hero-tag">// CSCS Certification · All 24 Chapters</div>
+    <h1>CSCS 第五版<br><span>全章節考試重點</span></h1>
+    <p>依據 NSCA《Essentials of Strength Training and Conditioning》第五版，整理 24 個章節的核心概念、高頻考點、關鍵公式與記憶技巧。</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">24</div><div class="stat-label">章節</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">考試領域</div></div>
+      <div class="stat"><div class="stat-num" id="statRead">0</div><div class="stat-label">已讀章節</div></div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-d="0" onclick="filterDomain(0,this)">全部 24章</button>
+    <button class="filter-btn" data-d="1" onclick="filterDomain(1,this)">運動科學</button>
+    <button class="filter-btn" data-d="2" onclick="filterDomain(2,this)">心理 &amp; 營養</button>
+    <button class="filter-btn" data-d="3" onclick="filterDomain(3,this)">測試與評量</button>
+    <button class="filter-btn" data-d="4" onclick="filterDomain(4,this)">訓練計畫設計</button>
+  </div>
+
+  <div class="chapters-area" id="chaptersArea"></div>
+</main>
+</div>
+
+<script>
+const DOMAINS = [
+  {id:1, name:"運動科學",        en:"Exercise Science",      color:"#c2611f"},
+  {id:2, name:"心理學與營養學",   en:"Psychology & Nutrition", color:"#9b6b9e"},
+  {id:3, name:"測試與評量",       en:"Testing & Evaluation",   color:"#2e7d6b"},
+  {id:4, name:"訓練計畫設計",     en:"Program Design",         color:"#b5472a"},
+];
+
+const CHAPTERS = [
+  {
+    num:1, domain:1,
+    title:"肌肉、神經與骨骼系統的結構與功能",
+    pills:["肌纖維類型","神經傳導","運動單位"],
+    concepts:[
+      "骨骼肌由肌纖維組成：I型（慢縮，高有氧能力、抗疲勞）、IIa型（中間型）、IIx型（快縮，高爆發力、易疲勞）",
+      "滑動絲理論（Sliding Filament Theory）：肌動蛋白與肌球蛋白的橫橋循環是肌肉收縮的基本機制",
+      "運動單位（Motor Unit）= 一個運動神經元 + 其所支配的所有肌纖維，是神經肌肉控制的基本單元",
+      "Size Principle（大小原則）：運動單位按大小順序被徵召，低強度先徵召I型，高強度時IIx型加入",
+      "力-速度關係：向心收縮速度越快，產生的力越小；等長>離心>快速向心",
+      "肌肉長度-張力關係：最適長度（約靜止長度）下可產生最大力量",
+      "骨骼系統功能：支撐、保護器官、造血（紅骨髓）、礦物質儲存（鈣、磷）及運動槓桿"
+    ],
+    exam:[
+      "肌纖維類型的特性比較：I型 vs IIa型 vs IIx型（速度、疲勞性、代謝）",
+      "Size Principle 的概念及在訓練強度設計上的意義",
+      "運動單位的徵召順序與頻率編碼（Rate Coding）的區別",
+      "肌節（Sarcomere）是基本收縮單位，由 Z線到Z線",
+      "力-速度關係曲線的形狀與訓練應用"
+    ],
+    formulas:[
+      "I型纖維：慢肌球蛋白 ATPase、高氧化酶活性、低糖解酶活性",
+      "IIx型纖維：快肌球蛋白 ATPase、高糖解酶活性、低氧化能力",
+      "F = ma（力量 = 質量 × 加速度）",
+      "肌節組成：粗絲（肌球蛋白）+ 細絲（肌動蛋白）= 收縮單元"
+    ],
+    mnemonic:"Type I 耐力型（Ironman），Type IIx 爆發型（Explosive）",
+    clinical:[
+      "老化導致 IIx 型纖維優先萎縮，是肌少症的主因，阻力訓練可有效延緩",
+      "特定神經肌肉疾病（如 ALS）影響運動神經元，了解解剖結構有助於復健計畫設計",
+      "離心訓練（Eccentric）產生更大肌肉損傷但帶來更大適應，課表設計需考量恢復時間"
+    ]
+  },
+  {
+    num:2, domain:1,
+    title:"運動生物力學",
+    pills:["力矩","槓桿原理","功率"],
+    concepts:[
+      "生物力學研究人體運動的力學原理，分靜力學（平衡分析）與動力學（運動分析）兩大分支",
+      "三類槓桿：第一類（支點居中，如頭部點頭）；第二類（阻力居中，如提踵）；第三類（力居中，人體最常見，如肱二頭肌彎舉）",
+      "力矩（Torque）= 力 × 力臂長度，關節力矩分析是動作技術評估的核心工具",
+      "衝量-動量定理：F × t = m × Δv，增加作用時間可用較小力產生相同動量變化",
+      "功率（Power）= 功 / 時間 = 力 × 速度，是爆發力訓練的關鍵量測指標",
+      "重心（Center of Gravity）需維持在支撐面上方，深蹲底部保持平衡的基礎",
+      "向量分析：力可分解為水平分量與垂直分量，助於分析各方向的肌肉貢獻"
+    ],
+    exam:[
+      "力矩計算：T = F × d（d = 垂直力臂長度）",
+      "人體最常見的槓桿類型為第三類：力臂短但速度快",
+      "牛頓三大定律在阻力訓練中的直接應用",
+      "功率的計算及與爆發力表現的關係",
+      "深蹲、硬舉的關節力矩分析（膝、髖、腰椎）"
+    ],
+    formulas:[
+      "Torque = Force × moment arm（力矩 = 力 × 力臂）",
+      "Power = Work / time = Force × velocity",
+      "Impulse = F × t = Δ momentum（m × Δv）",
+      "Work = Force × displacement（功 = 力 × 位移）"
+    ],
+    mnemonic:"力矩=力×臂，功率=力×速，記住這兩個公式考題通殺",
+    clinical:[
+      "膝蓋前推超過腳尖會增加髕股關節壓力，設計下肢訓練時需根據個別解剖調整",
+      "腰椎屈曲下的剪切力遠大於中立位，是硬舉技術指導中最核心的生物力學概念",
+      "了解槓桿原理可解釋握距或站距改變如何影響各肌群的相對貢獻比例"
+    ]
+  },
+  {
+    num:3, domain:1,
+    title:"阻力訓練的生物能量學",
+    pills:["ATP-PC","糖解系統","有氧氧化"],
+    concepts:[
+      "磷酸原系統（ATP-PC）：最快速、無氧，供能持續約 0-10 秒，ATP + 磷酸肌酸（PCr）直接再合成",
+      "無氧糖解系統：10 秒到約 2 分鐘，不需氧，葡萄糖分解產生丙酮酸 → 乳酸（有氫離子積累）",
+      "有氧氧化系統：2 分鐘以上的持續運動，需氧，涵蓋三羧酸循環（TCA）與電子傳遞鏈（ETC）",
+      "ATP 淨產量比較：磷酸原 1-2 ATP；無氧糖解 2-3 ATP；有氧系統 36-38 ATP / 葡萄糖",
+      "乳酸閾值（LT）：運動強度增加到乳酸開始快速積累的轉折點，訓練後 LT 右移",
+      "三系統同時運作，只是在不同強度和時間點下貢獻比例不同（非各自獨立）",
+      "EPOC（運動後過量氧耗）：高強度訓練後耗氧量短期升高，是 PCr 恢復及代謝清除的結果"
+    ],
+    exam:[
+      "各能量系統的持續時間、主要燃料、需氧性及恢復時間比較",
+      "阻力訓練主要依賴磷酸原系統，因此組間充分休息以補充 PCr 是必要的",
+      "RQ（呼吸商）：碳水化合物 = 1.0；脂肪 = 0.7；混合 ≈ 0.85",
+      "PCr 恢復時間：50% 約30秒；85-90% 約3分鐘；100% 約8分鐘",
+      "乳酸不等於肌肉疲勞的直接原因（H⁺ 積累才是主因）"
+    ],
+    formulas:[
+      "PCr 再合成：ADP + PCr → ATP + Cr（肌酸激酶CK催化）",
+      "無氧糖解：葡萄糖 → 2丙酮酸 + 2ATP + 2NADH",
+      "有氧系統：C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36-38 ATP",
+      "VO2max = Q × (CaO₂ - CvO₂)（Fick 方程式）"
+    ],
+    mnemonic:"10秒=PCr；2分鐘=糖解；2分鐘以上=有氧，越長越有氧",
+    clinical:[
+      "高強度間歇訓練（HIIT）同時刺激磷酸原與糖解系統，適合需提升無氧能力的運動員",
+      "組間休息 2-5 分鐘可恢復 85-95% PCr，是大重量阻力訓練休息時間設定的能量學依據",
+      "理解能量系統轉換有助設計符合運動項目能量需求的特異性訓練（Specificity）"
+    ]
+  },
+  {
+    num:4, domain:1,
+    title:"內分泌系統對阻力訓練的反應",
+    pills:["睪固酮","生長激素","皮質醇"],
+    concepts:[
+      "內分泌系統通過荷爾蒙調節合成代謝（Anabolic）與分解代謝（Catabolic）的動態平衡",
+      "主要合成代謝荷爾蒙：睪固酮（Testosterone）、生長激素（GH）、IGF-1（胰島素樣生長因子）、胰島素",
+      "睪固酮：大肌群、多關節、高容量訓練可誘發最大的急性睪固酮反應；促進蛋白質合成與肌肉生長",
+      "生長激素（GH）：訓練後和深度睡眠時大量分泌，促進 IGF-1 合成、脂肪分解、結締組織修復",
+      "皮質醇（Cortisol）：分解代謝荷爾蒙，慢性升高會分解肌肉蛋白；急性升高有助於急性壓力適應",
+      "T:C 比值（睪固酮：皮質醇）：下降是過度訓練（Overtraining Syndrome）的重要荷爾蒙指標",
+      "胰島素：運動後促進葡萄糖與胺基酸進入肌細胞，是合成代謝「視窗期」的關鍵荷爾蒙"
+    ],
+    exam:[
+      "誘發最大荷爾蒙反應的訓練特徵：大肌群、多關節、高容量（中等至高強度）",
+      "T:C 比值下降 = 過度訓練的荷爾蒙警示指標",
+      "GH 的分泌特性：脈衝式，睡眠（深度睡眠時最高）+ 訓練雙重刺激",
+      "雌激素（Estrogen）對女性骨礦物質密度（BMD）的保護作用",
+      "外源性合成代謝類固醇（AAS）的機制與副作用概述"
+    ],
+    formulas:[
+      "T:C ratio = Testosterone / Cortisol（比值下降=訓練壓力過大）",
+      "IGF-1 由肝臟（GH刺激下）分泌，是GH的主要下游效應激素",
+      "胰島素分泌：血糖升高 → 胰島β細胞 → 促進GLUT4轉位 → 葡萄糖進入肌肉",
+      "合成代謝 > 分解代謝 = 肌肉淨增加；反之 = 肌肉流失"
+    ],
+    mnemonic:"GH睡覺+訓練雙刺激；T:C降低=過訓；皮質醇慢性高=壞",
+    clinical:[
+      "過度訓練症候群（OTS）的荷爾蒙特徵：T:C 比下降、GH 反應鈍化、慢性皮質醇升高",
+      "女性運動員三聯症：能量不足→雌激素降低→骨質疏鬆，荷爾蒙失衡是核心機制",
+      "合成代謝類固醇（AAS）濫用：外源性睪固酮抑制下視丘-腦垂體軸，引發多種副作用"
+    ]
+  },
+  {
+    num:5, domain:1,
+    title:"無氧訓練計畫的適應",
+    pills:["神經適應","肌肥大","骨質密度"],
+    concepts:[
+      "初期（前 6-8 週）肌力增益主要來自神經適應（Neural Adaptation），而非肌肉橫截面積增加",
+      "神經適應包含：運動單位徵召增加、放電頻率（Rate Coding）提高、拮抗肌協同收縮降低",
+      "長期訓練適應包含形態性肌肥大（Myofibrillar Hypertrophy）：肌原纖維蛋白質增加，肌纖維增粗",
+      "骨質適應：壓縮性負荷刺激成骨細胞活動，提升骨礦物質密度（BMD），預防骨質疏鬆",
+      "結締組織適應：肌腱與韌帶的膠原蛋白含量增加，但適應速度明顯慢於肌肉（需更長時間）",
+      "超補償（Supercompensation）：訓練負荷→疲勞→恢復→超補償峰值，是週期化的生理基礎",
+      "去訓練（Detraining）：停訓 2 週後神經適應開始消退；4-8 週後肌力明顯下降"
+    ],
+    exam:[
+      "初學者肌力增益「神經優先於形態」是最高頻的考點之一",
+      "肌肥大訓練的最低有效量：每肌群每週 ≥10 組（研究支持的範圍）",
+      "力量訓練 vs 肌肥大訓練在適應上的差異（高強度低量 vs 中強度高量）",
+      "骨質疏鬆預防：負重阻力訓練是最有效的非藥物介入",
+      "DOMS（延遲性肌肉痠痛）出現在 24-72 小時後，主因是離心運動造成的微損傷"
+    ],
+    formulas:[
+      "訓練量（Volume Load）= 組數 × 次數 × 重量",
+      "肌力 ≥85% 1RM；肌肥大 67-85% 1RM；肌耐力 ≤67% 1RM",
+      "超補償窗口：訓練後 36-72 小時達到峰值（依訓練量與強度而異）",
+      "停訓後肌力：神經適應（快速流失）>肌肉橫截面（較慢流失）"
+    ],
+    mnemonic:"前8週靠神經，之後靠肌肥大；停訓先失神經，再失肌肉",
+    clinical:[
+      "老年族群阻力訓練可有效逆轉肌少症並改善平衡，是預防跌倒的最佳運動模式",
+      "骨密度（BMD）的改善需要至少 6-12 個月的一致性訓練才能觀察到統計顯著變化",
+      "受傷後重新訓練：神經適應恢復速度快（因為是功能性而非形態性），可加速恢復信心"
+    ]
+  },
+  {
+    num:6, domain:1,
+    title:"有氧訓練計畫的適應",
+    pills:["VO2max","心輸出量","粒線體"],
+    concepts:[
+      "有氧訓練最核心的中央適應：心輸出量（CO）提升，主因是心搏量（Stroke Volume）增大",
+      "Frank-Starling 機制：心室充盈越多收縮力越強，訓練後左心室容積增大（Cardiac Hypertrophy）",
+      "周邊適應：骨骼肌粒線體密度增加（最重要的周邊適應）、毛細血管密度增加、肌紅蛋白增加",
+      "乳酸閾值（LT）右移：訓練後在相同強度下產生更少乳酸，運動效率提升",
+      "靜止心率降低：長期有氧訓練導致迷走神經張力增加，靜止心率降低（運動員可低至 40 bpm）",
+      "VO2max：最大攝氧量，代表心肺系統搬運和肌肉利用氧氣的最大能力，是有氧適能的黃金指標",
+      "干擾效應（Interference Effect）：大量高強度有氧可能抑制同期肌力發展，需安排在不同時段"
+    ],
+    exam:[
+      "VO2max 決定因素：心輸出量（中央因素）× 動靜脈氧差（周邊因素）",
+      "Fick 方程式：VO2max = CO × (CaO₂ - CvO₂)",
+      "有氧訓練最重要的骨骼肌適應是粒線體密度增加（非毛細血管）",
+      "靜止心率降低是長期有氧訓練最具代表性的心臟適應",
+      "LT 右移的機制：粒線體密度增加 → 更多丙酮酸進入有氧代謝 → 乳酸產生減少"
+    ],
+    formulas:[
+      "VO2max = CO × (CaO₂ - CvO₂)（Fick 方程式）",
+      "CO = HR × SV（心輸出量 = 心率 × 心搏量）",
+      "Karvonen：目標HR = (HRmax - HRrest) × 強度% + HRrest",
+      "1 MET = 3.5 mL O₂/kg/min（代謝當量基準值）"
+    ],
+    mnemonic:"有氧三適應：VO2max↑（心輸出量↑）、LT右移（粒線體↑）、靜心率↓",
+    clinical:[
+      "過量有氧訓練可能抑制肌力發展（Interference Effect），尤其是在同日同時段進行時最明顯",
+      "心血管疾病患者的有氧訓練需嚴格控制心率範圍，建議在醫療監督下依 MET 分級進行",
+      "「運動員心臟」（Athlete's Heart）是良性適應，需與病理性心臟肥大（HCM）鑑別診斷"
+    ]
+  },
+  {
+    num:7, domain:2,
+    title:"運動與訓練心理學",
+    pills:["自我效能","目標設定","焦慮管理"],
+    concepts:[
+      "自我效能（Self-efficacy）：個人對自己能完成特定任務的信念，是運動表現和訓練堅持度的強力預測因子",
+      "SMART 目標設定：Specific（具體）、Measurable（可測量）、Achievable（可實現）、Relevant（相關）、Time-bound（有時限）",
+      "成就目標理論：精熟導向（Mastery Orientation）專注自我進步；表現導向（Performance Orientation）專注與他人比較",
+      "競賽焦慮的雙向性：認知焦慮（憂慮/負面思緒）vs 軀體焦慮（心跳加快/肌肉緊張），兩者需不同干預",
+      "倒U假說（Inverted-U Hypothesis）：表現在中等喚起水平下最佳；技術越複雜，最佳喚起水平越低",
+      "意象訓練（Mental Imagery）：在心理層面模擬動作執行，可強化動作模式和自我效能",
+      "注意力焦點：外部焦點（專注於動作效果）通常比內部焦點（專注於肢體動作）更能提升技術表現"
+    ],
+    exam:[
+      "自我效能的四大來源：①過往成功經驗 ②替代經驗（觀察他人）③言語說服 ④生理/情緒狀態",
+      "倒U假說：最佳喚起水平因運動複雜度而異（舉重需高喚起，精細射擊需低喚起）",
+      "SMART 目標的各項元素定義與應用舉例",
+      "認知焦慮 vs 軀體焦慮的干預策略差異",
+      "過度訓練症候群的心理表徵：冷漠、易怒、動力喪失"
+    ],
+    formulas:[
+      "Self-efficacy 四來源：Mastery experiences > Vicarious > Verbal > Physiological",
+      "SMART = Specific + Measurable + Achievable + Relevant + Time-bound",
+      "Arousal-Performance：倒U型關係，技術複雜度決定最適喚起點",
+      "Goal-setting：短期目標（每週）→ 中期（每月）→ 長期（賽季）的層次架構"
+    ],
+    mnemonic:"SMART目標+高自我效能=訓練黏著度；倒U=中等喚起最佳",
+    clinical:[
+      "受傷後復健的心理介入：目標設定與意象訓練可顯著加速功能性恢復與重返運動決心",
+      "教練的正向、具體回饋（而非評判性回饋）可最有效提升選手自我效能",
+      "過度訓練的心理徵兆往往早於生理徵兆出現，需定期評估運動員的情緒狀態"
+    ]
+  },
+  {
+    num:8, domain:2,
+    title:"增進表現的營養策略",
+    pills:["巨量營養素","時機補給","水合作用"],
+    concepts:[
+      "三大巨量營養素與熱量：碳水化合物（4 kcal/g，主要能量）、蛋白質（4 kcal/g，修復合成）、脂肪（9 kcal/g，長時間耗能）",
+      "碳水化合物：肌糖原和肝糖原是高強度無氧運動的主要燃料，攝取充足可延緩疲勞",
+      "蛋白質需求：一般人 0.8 g/kg/day；耐力運動員 1.2-1.4 g/kg；肌力運動員 1.6-2.0 g/kg/day",
+      "脂肪的不可或缺性：必需脂肪酸（Omega-3、Omega-6）、脂溶性維生素吸收、低強度運動的主要燃料",
+      "水合作用：脫水僅 2% 體重即可使有氧表現下降 10-20%；5% 以上脫水可使最大肌力下降",
+      "運動後糖原補充視窗：運動後 30-45 分鐘 GLUT4 轉位最活躍，是肌糖原補充的黃金時期",
+      "賽前餐設計：3-4 小時前，高碳水（1-4 g/kg）、低脂肪、低纖維，避免腸胃不適"
+    ],
+    exam:[
+      "運動員蛋白質需求：肌力訓練者建議 1.6-2.0 g/kg/day",
+      "碳水化合物補充策略：運動前 1-4 g/kg；運動中（>90分鐘）30-60 g/hr",
+      "脫水 2% 體重 = 有氧表現顯著下降（最常考的數值）",
+      "尿液顏色評估水合狀態：淡黃色 = 良好，深黃色 = 脫水",
+      "蛋白質的生物利用率：乳清蛋白 > 酪蛋白 > 植物蛋白（一般規律）"
+    ],
+    formulas:[
+      "醣類：4 kcal/g；蛋白質：4 kcal/g；脂肪：9 kcal/g",
+      "運動員蛋白質：1.4-2.0 g/kg/day（肌力訓練者取上限）",
+      "每流失 1 kg 體重補充 1-1.5 L 液體",
+      "每日總熱量 ≈ BMR（Harris-Benedict）× 活動係數（PAL）"
+    ],
+    mnemonic:"蛋白質1.6g/kg，運動後30分鐘補糖+蛋白，脫水2%=表現下降",
+    clinical:[
+      "能量可用性不足（Low Energy Availability, LEA）是女性運動員三聯症的根本成因",
+      "飲食失調在菁英運動員中盛行率高，需整合運動醫學、營養師與心理支持的跨專業團隊",
+      "素食/純素食運動員需特別補充：維生素 B12、鐵（非血紅素鐵吸收率低）、鋅、肌酸"
+    ]
+  },
+  {
+    num:9, domain:2,
+    title:"營養補充品與藥物",
+    pills:["肌酸","咖啡因","禁藥"],
+    concepts:[
+      "肌酸（Creatine Monohydrate）：NSCA 認可最具科學支持的合法運動補充品，增加肌肉 PCr 儲量",
+      "咖啡因（Caffeine）：中樞神經興奮劑，主要機制是阻斷腺苷受體，降低疲勞感知，提升警覺性",
+      "乳清蛋白（Whey Protein）：高生物利用率的完全蛋白質，富含 BCAA（支鏈胺基酸），促進 MPS",
+      "Beta-Alanine：增加肌肉中肌肽（Carnosine）濃度，緩衝乳酸相關的氫離子，延緩 2-4 分鐘高強度疲勞",
+      "WADA 禁用藥物：合成代謝類固醇（AAS）、促紅血球生成素（EPO）、生長激素（GH）、利尿劑等",
+      "補充品污染風險：交叉污染、標示不實，建議選擇 NSF Certified for Sport 或 Informed-Sport 認證產品",
+      "HMB（β-羥基β甲基丁酸）：特別對訓練新手或重返訓練者有效，可減少肌肉分解"
+    ],
+    exam:[
+      "肌酸 Loading Protocol：20 g/day（4×5g）× 5-7天；Maintenance：3-5 g/day",
+      "咖啡因有效劑量：3-6 mg/kg，於運動前 60-90 分鐘攝取",
+      "Beta-Alanine 的副作用：皮膚刺痛感（Paresthesia），可分次服用減輕",
+      "WADA 禁止清單的四大主要類別（合成代謝劑、荷爾蒙、利尿劑、興奮劑）",
+      "安慰劑效應（Placebo Effect）在補充品研究中的重要性與研究設計意涵"
+    ],
+    formulas:[
+      "肌酸 Loading：20 g/day × 5-7天；Maintenance：3-5 g/day（長期）",
+      "咖啡因：3-6 mg/kg，60-90分鐘前服用；半衰期約 6 小時",
+      "Beta-Alanine：3.2-6.4 g/day，可提升2-4分鐘高強度運動表現",
+      "HMB：3 g/day，對去訓練後重返者與老年族群效果最明顯"
+    ],
+    mnemonic:"三大合法強化劑：肌酸補PCr、咖啡因降疲勞感知、Beta-Ala緩衝乳酸",
+    clinical:[
+      "肌酸補充對健康個體的腎臟影響：目前研究無確切損害證據，但腎功能異常者仍需謹慎",
+      "補充品污染可能導致非故意的反禁藥陽性，需教育運動員選擇有第三方認證的產品",
+      "青少年運動員應優先從全食物飲食取得所需營養，補充品使用需更審慎評估"
+    ]
+  },
+  {
+    num:10, domain:3,
+    title:"運動測試的選擇與管理",
+    pills:["效度","信度","測試順序"],
+    concepts:[
+      "效度（Validity）：測試是否真正測量了目標能力——面效度、內容效度、準則效度（同時效度/預測效度）",
+      "信度（Reliability）：在相同條件下重複測試得到一致結果的程度（組內相關係數 ICC ≥ 0.90 為高信度）",
+      "測試標準化要素：受試者準備（48小時前無高強度訓練、適當水合、一致飲食）、設備校準、環境控制",
+      "CSCS 建議測試順序：非疲勞測試（如身體組成）→ 爆發力測試 → 最大肌力 → 局部肌耐力 → 有氧測試",
+      "1RM 測試程序：充分暖身 → 3-5 次試舉找最大重量 → 每次嘗試間休息 3-5 分鐘",
+      "測試選擇的特異性原則：選擇與運動員主要能力需求相符的測試項目",
+      "風險評估：測試前完成 PAR-Q（身體活動準備問卷）篩查心血管風險"
+    ],
+    exam:[
+      "測試順序的邏輯：神經需求高/爆發力類測試優先，有氧/疲勞性測試置後",
+      "效度 vs 信度的概念區別：一個測試可以信度高但效度低（如用臥推預測跑速）",
+      "1RM 估算公式（Epley / Brzycki）及其適用範圍（次數 ≤ 10 次誤差較小）",
+      "測試前受試者準備的標準化要求",
+      "PAR-Q 的用途：篩查高風險個案，非醫療診斷工具"
+    ],
+    formulas:[
+      "1RM 估算（Epley）：1RM = w × (1 + n/30)",
+      "1RM 估算（Brzycki）：1RM = w / (1.0278 - 0.0278n)",
+      "ICC（組內相關係數）≥ 0.90 = 高信度；0.75-0.90 = 中等信度",
+      "SEM（測量標準誤）= SD × √(1-ICC)"
+    ],
+    mnemonic:"測試順序：爆發→肌力→肌耐力→有氧（由高到低神經需求）",
+    clinical:[
+      "1RM 直接測試對初學者或高齡族群風險較高，可採用多次最大估算公式替代",
+      "場地和設備的測試前校準是確保測試信度的必要步驟（如測力板、等速肌力機）",
+      "測試結果應直接反映到訓練計畫的調整，而非僅作為數據記錄"
+    ]
+  },
+  {
+    num:11, domain:3,
+    title:"運動測試的分數解讀與評估",
+    pills:["常模對照","百分位","身體組成"],
+    concepts:[
+      "常模（Normative Data）：依年齡、性別、運動項目建立的參照標準，是測試結果解讀的基礎",
+      "百分位排名（Percentile Rank）：表示運動員在參照族群中的相對位置（第75百分位 = 優於75%同儕）",
+      "身體組成評估方法：DEXA（雙能X光吸收法，黃金標準）、水下秤重、皮脂厚度測量、BodPod",
+      "皮脂厚度測量：Jackson-Pollock 3點法（男：胸/腹/大腿；女：三頭/腸骨/大腿）",
+      "BMI 的局限性：無法區分肌肉量與脂肪量，不適合做為運動員身體組成的主要指標",
+      "測試變化的解讀：變化量需超過「最小可偵測差異（MDC）」或「最小臨床重要差異（MCID）」才具意義",
+      "雷達圖（Spider Chart）可直觀呈現多項能力的優劣勢，適合用於運動員能力剖析"
+    ],
+    exam:[
+      "皮脂厚度測量的標準測量點與 Jackson-Pollock 公式應用",
+      "運動員體脂率參考值：男性 10-14%；女性 14-20%（依運動項目有差異）",
+      "Z-score = (測試值 - 平均值) / 標準差，用於標準化不同量表的分數",
+      "DEXA 是身體組成評估的黃金標準，但成本高且需接受輻射",
+      "SEM 的意義：反映測試的精確度，分數變化需超過 SEM 才能被視為真實變化"
+    ],
+    formulas:[
+      "Z-score = (X - μ) / σ",
+      "T-score = 50 + 10Z（Z分數轉換成T分數）",
+      "Siri 體脂率公式：%BF = (495/密度) - 450",
+      "SEM = SD × √(1 - ICC)"
+    ],
+    mnemonic:"Z看相對位置，SEM看測試精度，常模看族群比較，DEXA最準",
+    clinical:[
+      "皮脂厚度測量誤差來源：測量者技術一致性、測量時間（訓練前vs後）、測量部位的精確定位",
+      "定期身體組成評估（每 4-8 週）可追蹤訓練計畫效果並及時調整",
+      "體重正常但體脂率高的「Skinny Fat」現象在非運動族群中常見，BMI 無法偵測"
+    ]
+  },
+  {
+    num:12, domain:3,
+    title:"暖身與伸展技術",
+    pills:["RAMP協議","靜態伸展","PNF"],
+    concepts:[
+      "暖身目的：提升核心溫度（+1-2°C）、增加關節滑液分泌、加速神經傳導、降低肌肉黏滯性",
+      "RAMP 協議：Raise（提升心率體溫）→ Activate（啟動特定肌群）→ Mobilize（改善活動度）→ Potentiate（神經激活）",
+      "靜態伸展（Static Stretching）：持續 20-30 秒/次，訓練前執行 ≥60 秒可能短暫降低肌力與爆發力",
+      "動態伸展（Dynamic Stretching）：通過主動控制的全範圍動作改善活動度，是訓練前的較佳選擇",
+      "PNF 伸展（本體感覺神經肌肉促進技術）：Contract-Relax（等長收縮後放鬆）或 Agonist Contract，提升柔軟度效果最大",
+      "彈道伸展（Ballistic Stretching）：快速彈跳動作，觸發牽張反射，可能增加受傷風險，一般不建議",
+      "訓練後靜態伸展：促進副交感神經恢復、改善長期柔軟度，是最適合的執行時機"
+    ],
+    exam:[
+      "訓練前靜態伸展 >60 秒可短暫降低肌力（2-8%）、爆發力（3-8%）和速度表現",
+      "PNF 是提升柔軟度效果最顯著的伸展方法（優於靜態和動態）",
+      "RAMP 暖身協議的四個階段順序與各自的生理目的",
+      "動態暖身優於靜態暖身作為訓練前準備的原因",
+      "核心溫度提升 1-2°C 是有效暖身的生理指標"
+    ],
+    formulas:[
+      "PNF Contract-Relax：等長收縮 6-8秒 → 放鬆 2秒 → 被動伸展 30秒，重複 2-3次",
+      "靜態伸展：20-30秒/次，每部位 2-4次，訓練後執行最佳",
+      "一般暖身：5-10分鐘低強度有氧 + 5-10分鐘動態伸展",
+      "大關節暖身優先：髖關節、胸椎、踝關節活動度對多數動作有決定性影響"
+    ],
+    mnemonic:"訓練前：RAMP+動態；訓練後：靜態+PNF；彈道伸展避免使用",
+    clinical:[
+      "長時間坐姿後的動態暖身特別重要：可重新激活被抑制的臀大肌（gluteal amnesia）",
+      "受傷復健後期使用 PNF 伸展可有效恢復肌肉長度與關節活動範圍",
+      "青少年生長高峰期（PHV）骨骼生長快於軟組織，柔軟度訓練尤為重要"
+    ]
+  },
+  {
+    num:13, domain:3,
+    title:"自由重量與器械訓練技術",
+    pills:["深蹲","硬舉","臥推技術"],
+    concepts:[
+      "動作技術評估要素：脊椎中立位（Neutral Spine）、關節排列、動作對稱性、呼吸模式、速度控制",
+      "背蹲舉技術：雙腳肩寬或略寬、腳尖外展 15-30°、膝蓋追蹤腳尖、脊椎中立下蹲至大腿平行",
+      "硬舉技術：髖絞鏈（Hip Hinge）動作模式、背部中立、槓鈴貼近身體垂直移動、鎖住終點",
+      "臥推技術：肩胛收縮固定、適度弓背設定（保持腰椎自然曲線）、槓鈴落於乳頭水平線",
+      "瓦式呼吸（Valsalva Maneuver）：深吸氣後閉氣收緊腹部，提升腹內壓保護脊椎，適用於大重量",
+      "常見技術錯誤：膝外翻（Knee Valgus）、脊椎過度屈曲或過度伸展、起踵、肩胛不穩定",
+      "自由重量 vs 器械比較：自由重量需更多穩定肌群參與，神經轉移性更高；器械更安全可孤立目標肌群"
+    ],
+    exam:[
+      "深蹲中膝外翻是最常見且危險的技術錯誤，與臀中肌無力和踝關節活動度不足有關",
+      "硬舉脊椎中立的重要性：避免腰椎屈曲下的高剪切力",
+      "瓦式呼吸的使用時機與禁忌（高血壓患者需謹慎，血壓可能短暫飆升）",
+      "前蹲舉相較於背蹲舉需要更大的踝關節背屈活動度與更直立的軀幹",
+      "器械訓練的最佳適用族群：初學者、受傷後恢復期、孤立特定薄弱肌群"
+    ],
+    formulas:[
+      "深蹲安全深度：大腿平行地面（個人解剖差異允許適當調整）",
+      "臥推握距：1-2 倍肩寬；窄握 → 三頭主導；寬握 → 胸大肌主導",
+      "硬舉槓的路徑：應貼近身體直線移動，減少水平力矩",
+      "腹內壓（IAP）= 瓦式呼吸的保護機制，中等負荷也建議使用"
+    ],
+    mnemonic:"深蹲：膝追腳尖；硬舉：髖絞鏈+中立脊；臥推：肩胛收縮固定",
+    clinical:[
+      "膝外翻的矯正策略：強化臀中肌（Clamshell、Side Walk）+ 改善踝背屈活動度",
+      "背痛患者的臥推：需先評估肩胛活動度，建免肩峰夾擠加重症狀",
+      "功能性動作篩查（FMS）可系統化識別動作缺陷並指導矯正訓練的優先順序"
+    ]
+  },
+  {
+    num:14, domain:3,
+    title:"爆發力訓練與敏捷度訓練技術",
+    pills:["Power Clean","三重伸展","COD測試"],
+    concepts:[
+      "Olympic Weightlifting 動作：上搏（Power Clean）、抓舉（Snatch）、推舉跳（Push Jerk），是最高功率輸出的訓練動作",
+      "上搏（Power Clean）五階段：初始位置 → 第一拉（First Pull）→ 過渡（Transition）→ 第二拉（Second Pull）→ 接槓（Catch）",
+      "下肢三重伸展（Triple Extension）：踝關節、膝關節、髖關節同步快速伸展，是所有爆發力動作的共同核心",
+      "爆發力動作在課表中排最前面（神經系統最新鮮時）的 CSCS 原則",
+      "敏捷度（Agility）= 感知-決策成分 + 變向動作執行，需整合認知與肌力體能",
+      "變向能力（COD）常用測試：T-test（全身敏捷）、5-10-5 Pro Agility（線性加速+變向）、505 test",
+      "速度的決定因素：步頻（Stride Frequency）× 步幅（Stride Length）"
+    ],
+    exam:[
+      "Olympic Lift 的正確動作順序（以上搏為例，五個階段）",
+      "三重伸展（Triple Extension）在爆發力動作中的核心地位",
+      "爆發力動作置於課表最前面的原因（神經系統優先原則）",
+      "敏捷度 vs 變向能力（COD）的區分：有無感知-決策成分",
+      "T-test 優秀標準：男性 < 9.5 秒；女性 < 10.5 秒"
+    ],
+    formulas:[
+      "Power = Work / time = Force × velocity",
+      "Rate of Force Development (RFD) = ΔF / Δt（越高越好）",
+      "Speed = Stride Frequency × Stride Length",
+      "COD Deficit = straight sprint time - COD test time（越小越好）"
+    ],
+    mnemonic:"上搏五步：初始→一拉→過渡→二拉(三重伸展)→接槓；三重=踝膝髖",
+    clinical:[
+      "爆發力動作技術複雜，需先建立足夠基礎肌力（建議深蹲 ≥1.5倍體重）再引入",
+      "女性青少年落地機制訓練（Landing Mechanics）：強調膝外翻預防，降低 ACL 受傷風險",
+      "速度訓練（Sprint Mechanics）需技術指導：前傾姿勢、高膝、踝關節剛性（Stiffness）"
+    ]
+  },
+  {
+    num:15, domain:4,
+    title:"阻力訓練計畫設計",
+    pills:["課表變項","1RM百分比","動作順序"],
+    concepts:[
+      "課表設計七大變項：需求分析→動作選擇→訓練頻率→動作順序→負荷強度→訓練量→休息時間",
+      "CSCS 動作順序原則：爆發力動作 → 非爆發力核心動作（多關節）→ 輔助動作（單關節）",
+      "強度對應目標：≥90% = 絕對肌力（1-3次/組）；≥85% = 基本肌力；75-85% = 爆發力；67-85% = 肌肥大（6-12次）；≤67% = 肌耐力（≥12次）",
+      "訓練頻率建議：初學者 2-3次/週；中階 3-4次/週；高階 4-7次/週",
+      "組間休息：肌力/爆發力 2-5分鐘；肌肥大 30-90秒；肌耐力 ≤30秒",
+      "漸進超負荷（Progressive Overload）：系統性增加訓練刺激（重量、次數、組數或密度）",
+      "推拉交替（Push-Pull）或上下肢交替（Upper-Lower）可最大化恢復效率"
+    ],
+    exam:[
+      "強度-次數-組數-休息時間的完整對應表（最高頻考題之一）",
+      "動作順序邏輯：神經需求由高至低排列，確保最佳神經狀態執行最重要動作",
+      "訓練量公式：Volume Load = Sets × Reps × Weight",
+      "初/中/高階訓練者的頻率差異及賽季因素（休賽期頻率最高）",
+      "1RM 估算公式的適用條件（次數 ≤10 次時誤差較小）"
+    ],
+    formulas:[
+      "Volume Load = Sets × Reps × Weight",
+      "絕對肌力：≥90% 1RM / 1-3次 / 3-5組 / 2-5分鐘休息",
+      "肌肥大：67-85% 1RM / 6-12次 / 3-6組 / 30-90秒休息",
+      "肌耐力：≤67% 1RM / ≥12次 / 2-3組 / ≤30秒休息"
+    ],
+    mnemonic:"強度口訣：90+最大→85+力量→75-85爆→67-85肥→67以下耐",
+    clinical:[
+      "高齡族群阻力訓練：從機械式設備開始建立信心，逐步過渡至自由重量",
+      "青少年訓練：強調技術優先，在充分動作能力前不鼓勵最大負荷測試",
+      "慢性病族群（糖尿病/高血壓）的阻力訓練需監控血壓與血糖反應，調整組間休息"
+    ]
+  },
+  {
+    num:16, domain:4,
+    title:"增強式訓練（Plyometric Training）",
+    pills:["SSC","Depth Jump","落地技術"],
+    concepts:[
+      "增強式訓練的核心機制：牽張-縮短循環（SSC, Stretch-Shortening Cycle）將離心儲存的彈性位能轉換為向心輸出",
+      "SSC 三階段：離心預載（Eccentric loading）→ 轉換期（Amortization Phase）→ 向心反彈（Concentric）",
+      "轉換期越短 = SSC 效率越高：Amortization 時間 < 0.25 秒為有效利用",
+      "增強式動作分類：低強度（跳繩、原地跳）→ 中強度（Box Jump）→ 高強度（Depth Jump、弓箭步跳）",
+      "Depth Jump（深度跳）：最高強度的增強式訓練，因有更大的離心負荷（從箱上跳下再立即跳起）",
+      "訓練量以「Foot Contacts（落地次數）」計算，初學者 80-100 次/課，高階最多 200 次",
+      "先決條件：建議深蹲 1RM ≥ 1.5 倍體重，再引入高強度增強式訓練"
+    ],
+    exam:[
+      "SSC 三個階段及各階段的生理機制",
+      "Depth jump > Box jump 的強度，原因在於更大的離心負荷",
+      "增強式訓練先決條件：深蹲 1RM ≥ 1.5 倍體重（或自體重深蹲5次技術穩定）",
+      "Foot Contacts 數量建議：初學者 80-100；中階 100-150；高階 150-200",
+      "增強式訓練在課表中置於阻力訓練之前（神經優先原則）"
+    ],
+    formulas:[
+      "RSI（反應力量指數）= 跳躍高度 / 地面接觸時間",
+      "初學者 Plyometric：≤100 foot contacts/課，頻率 2-3次/週",
+      "中階：100-150；高階：150-200 foot contacts/課",
+      "Amortization Phase < 0.25秒 = 有效 SSC 利用標準"
+    ],
+    mnemonic:"SSC=離心→轉換（越短越好）→向心；Depth Jump最強；先決條件1.5倍體重",
+    clinical:[
+      "跳躍膝（Jumper's Knee/髕骨肌腱病變）患者需降低 plyometric 量並加強離心股四頭肌控制",
+      "FIFA 11+ 訓練計畫包含增強式落地訓練，已有 RCT 證據支持其 ACL 預防效果",
+      "軟落地技術訓練（Soft Landing）是預防下肢受傷的核心：屈膝緩衝、避免膝外翻"
+    ]
+  },
+  {
+    num:17, domain:4,
+    title:"速度與敏捷度開發",
+    pills:["加速機制","最大速度","步頻步幅"],
+    concepts:[
+      "速度包含三個階段：加速階段（0-30m，前傾姿勢、高地面反作用力）→ 最大速度（30-60m）→ 速度耐力",
+      "加速跑姿：身體前傾（45°）、強力後推、短步頻增加步幅，地面接觸時間較長",
+      "最大速度跑姿：近直立姿勢、高膝擺動、前跑腳回收（Pawback）、踝關節高剛性（Stiffness）",
+      "步頻 × 步幅 = 速度，提升任一者均可提升速度；訓練方向取決於個別限制因素",
+      "敏捷度 = 感知-決策成分（認知）+ 變向動作技術（體能），訓練需整合兩者",
+      "COD（變向能力）訓練：反覆的切入、急停、轉向，提升減速-再加速效率",
+      "速度訓練品質原則：低量（不到疲勞）、高強度（≥95% 最大努力）、充分休息（工息比 1:8 以上）"
+    ],
+    exam:[
+      "加速段 vs 最大速度段的姿勢差異（前傾 vs 直立）",
+      "COD 能力 vs 敏捷度的區分：有無感知-決策認知成分",
+      "速度 = 步頻 × 步幅，兩者之間通常存在反比關係（提升步幅常犧牲步頻）",
+      "速度訓練的最佳工息比：≥ 1:8 確保充分恢復，維持動作品質",
+      "踝關節剛性（Stiffness）在最大速度跑中減少能量洩漏的關鍵作用"
+    ],
+    formulas:[
+      "Speed = Stride Frequency × Stride Length",
+      "COD Deficit = 直線衝刺時間 - 變向測試時間（越小越好）",
+      "速度訓練工息比：≥ 1:8（如10秒衝刺，休息80秒以上）",
+      "Flying 30m test：最大速度評估的主要測試方式"
+    ],
+    mnemonic:"加速=前傾+推地，最大速=直立+高膝+踝剛性；敏捷=認知+COD",
+    clinical:[
+      "膕旁肌拉傷高發於最大速度的前擺期（Swing Phase），北歐腿彎舉（NHC）是最佳預防動作",
+      "速度訓練必須在疲勞最低時執行（訓練最前段），疲勞下的速度練習只是在強化錯誤動作模式",
+      "反應速度的認知成分（Reaction Time）可通過隨機刺激的變向訓練來改善"
+    ]
+  },
+  {
+    num:18, domain:4,
+    title:"有氧耐力訓練計畫設計",
+    pills:["LSD","HIIT","心率區間"],
+    concepts:[
+      "有氧訓練主要方法：LSD（長慢距離）、節奏跑（Tempo）、有氧間歇（Aerobic Interval）、HIIT、Fartlek",
+      "LSD（Long Slow Distance）：60-70% HRmax，建立有氧基礎（粒線體密度、脂肪氧化能力、毛細血管密度）",
+      "HIIT（高強度間歇）：>85% HRmax，時間效率最高，同時刺激有氧/無氧系統，可顯著提升 VO2max",
+      "Fartlek（速度遊戲）：非結構化的強度變換，兼顧各強度區間的刺激，適合多元適應",
+      "心率訓練區間：Zone 1（恢復，<65%）→ Zone 2（有氧基礎，65-75%）→ Zone 3（閾值，75-85%）→ Zone 4-5（VO2max以上）",
+      "有氧與阻力的干擾效應（Interference Effect）：高量有氧可能抑制肌力/肌肥大，建議隔日或間隔 6 小時以上",
+      "週訓練量：ACSM 建議 150 分鐘/週中強度 或 75 分鐘/週高強度（最低健康標準）"
+    ],
+    exam:[
+      "LSD vs HIIT 的訓練刺激差異、適用族群與主要適應",
+      "Karvonen 目標心率公式計算",
+      "過度訓練的早期信號：靜止心率異常升高（比基準值高 ≥5-7 bpm）",
+      "有氧與阻力訓練的排序：若同日，阻力訓練先執行，以減少干擾效應",
+      "Zone 2 訓練的重要性：建立有氧基礎，保護長期運動能力"
+    ],
+    formulas:[
+      "Karvonen 目標心率 = [(HRmax - HRrest) × %] + HRrest",
+      "HRmax 估算 = 220 - 年齡（簡易，誤差約 ±10-12 bpm）",
+      "HIIT Tabata 協議：20秒全力/10秒休息 × 8輪（4分鐘總計）",
+      "ACSM 有氧建議：150分鐘/週中等強度 OR 75分鐘/週高強度"
+    ],
+    mnemonic:"有氧金字塔：Zone 2 打底（量多）+ Zone 3 乳酸閾值 + Zone 4-5 少量刺激",
+    clinical:[
+      "心臟病患者的有氧訓練：需依 METs 分級，建議在醫療監督下以心率監控控制強度",
+      "長期有氧訓練效益：靜止血壓降低 3-7 mmHg、改善胰島素敏感性、降低全因死亡率",
+      "超耐力運動（超馬/鐵人三項）可能出現右心室重塑，需與病理性心臟疾病仔細鑑別"
+    ]
+  },
+  {
+    num:19, domain:4,
+    title:"週期化訓練（Periodization）",
+    pills:["線性週期","DUP","Macrocycle"],
+    concepts:[
+      "週期化（Periodization）：將訓練組織成有系統的週期，以在目標時間點達到最佳競技狀態（Peaking）",
+      "訓練週期三層架構：Macrocycle（年計畫）→ Mesocycle（中週期，4-6週）→ Microcycle（小週期，1週）",
+      "線性週期化（LP）：訓練量逐漸減少，強度逐漸增加，方向單一，適合初階至中階運動員",
+      "非線性/波動週期化（Undulating Periodization, UP）：在 Mesocycle 或 Microcycle 內交替不同刺激",
+      "日波動週期化（DUP）：同一週不同天使用不同的訓練目標（例如：週一肌力、週三爆發、週五肌肥大）",
+      "超補償模型：訓練負荷→疲勞（表現暫降）→恢復→超補償（表現超過基準），是週期化的生理基礎",
+      "減量週（Deload Week）：每 3-6 週安排一週降低訓練量（30-50%），促進超補償並預防過度訓練"
+    ],
+    exam:[
+      "線性 vs 非線性週期化的優缺點比較（線性：簡單、適合初學者；非線性：更靈活、適合高階）",
+      "Macrocycle → Mesocycle → Microcycle 的層次關係與各自時間跨度",
+      "賽季規劃：Off-season（最高量）→ Pre-season（量降強升）→ In-season（維持）→ Post-season（恢復）",
+      "Deload 的設計原則：通常降低訓練量（組數），維持或略降強度",
+      "功能性超負荷（Functional Overreaching）vs 過度訓練（OTS）的差異"
+    ],
+    formulas:[
+      "訓練負荷 = 訓練量 × 強度（兩者不可同時最大化）",
+      "Mesocycle 3:1 ratio：3週負荷（Volume / Intensity 遞增）+ 1週減量",
+      "功能性超負荷：計畫性的短期過負荷，後接減量可引發超補償",
+      "OTS（過度訓練症候群）：需數週至數月才能完全恢復，T:C 持續低落"
+    ],
+    mnemonic:"週期三層：年→中→小；線性量↓強↑；DUP每天變目標；每4-6週Deload",
+    clinical:[
+      "受傷後回歸的週期化計畫：需個人化設計，從恢復期（低量低強）逐步重建至賽季水平",
+      "青少年週期化需考量生長高峰期（PHV）：PHV 期間骨骼快速增長，需降低爆發力負荷",
+      "多項目競技（多賽季）的年計畫：需協調各賽季峰值，避免全年高強度無法恢復"
+    ]
+  },
+  {
+    num:20, domain:4,
+    title:"復健與再訓練",
+    pills:["重返運動","LSI","等長訓練"],
+    concepts:[
+      "CSCS 在復健中的角色：與醫療專業人員（醫師、物理治療師）協作，負責復健後期的功能性力量重建",
+      "復健進展模型：疼痛管控（急性期）→ 關節活動度恢復 → 神經肌肉控制 → 力量重建 → 功能性動作 → 重返運動",
+      "重返運動（Return to Sport, RTS）判斷標準：肢體力量對稱性（LSI ≥ 90%）+ 功能性測試通過 + 心理準備",
+      "等長訓練（Isometric）在肌腱病變管理中的應用：可立即緩解疼痛（PIE 效應），低剪切力負荷",
+      "交叉轉移效應（Cross Education Effect）：訓練健側肢體可維持 10-15% 的傷側肌力",
+      "ACL 重建後進程：3-4個月→直線慢跑；6個月→漸進式切換跑；9-12個月→重返正式競技",
+      "心理準備度：ACL-RSI（重返運動心理準備量表）分數低者再傷風險顯著更高"
+    ],
+    exam:[
+      "CSCS 在復健中的角色邊界：功能性力量再訓練，不涉及醫療診斷與治療",
+      "重返運動三要素：LSI ≥ 90%、功能性測試通過、心理準備評估",
+      "等長訓練在肌腱病變中的急性止痛機制（Pressure Pain Threshold 提升）",
+      "交叉轉移效應的臨床應用：傷肢固定時健肢訓練可減緩傷肢肌肉萎縮",
+      "ACL 重建後再傷風險：在9個月前重返的選手再傷率顯著偏高"
+    ],
+    formulas:[
+      "LSI（肢體對稱指數）= 傷側 / 健側 × 100%；RTS 標準 ≥ 85-90%",
+      "VAS（疼痛量表）：0-10分；<3/10 為訓練可接受的疼痛閾值",
+      "ACL 重建後：手術→3月（直跑）→6月（切換）→9-12月（競技）",
+      "等長訓練：5 × 45-60秒 / 組，強度 70-80% MVC，每日可執行"
+    ],
+    mnemonic:"RTS三要素：LSI≥90+功能測試+心理準備；等長訓練止痛救肌腱",
+    clinical:[
+      "ACL 重建後再傷率約 15-25%，且對側膝 ACL 受傷更常見，需雙側預防訓練",
+      "運動相關恐懼（Kinesiophobia）是重返運動後再傷和表現下降的主要心理風險因子",
+      "跟腱病變（Achilles Tendinopathy）：離心小腿提踵（Alfredson Protocol）是最有科學支持的非手術治療"
+    ]
+  },
+  {
+    num:21, domain:4,
+    title:"設施佈置與維護",
+    pills:["空間規劃","AED配備","設備間距"],
+    concepts:[
+      "訓練設施規劃核心原則：安全性優先、動線流暢、採光通風、噪音隔離、各功能區明確分隔",
+      "自由重量區空間需求：每人約 100 平方英尺（約 9.3 m²），確保動作範圍不受干擾",
+      "Olympic Platform 標準尺寸：8 × 8 英尺（2.4m × 2.4m），四周需留安全緩衝距離",
+      "有氧設備安全距離：跑步機/橢圓機後方至少保留 3 英尺（0.9m）的緩衝空間",
+      "環境控制標準：溫度 68-72°F（20-22°C）；相對濕度 50-60%；每小時換氣 8-10 次",
+      "AED（自動體外去顫器）：訓練設施的必備緊急設備，位置需明顯標示，每週進行功能性檢查",
+      "設備維護頻率：每日目視檢查 → 每週清潔保養 → 每月深度維護 → 每年廠商全面檢修"
+    ],
+    exam:[
+      "自由重量區每人建議空間：100 sq ft（9.3 m²）",
+      "AED 的必要性及其在「心臟存活鏈」中的關鍵地位",
+      "有氧設備後方安全距離標準：≥ 3 英尺（0.9m）",
+      "設施緊急應變計畫（EAP）的必要性與演練頻率",
+      "Olympic Platform 的標準尺寸與地面材質要求"
+    ],
+    formulas:[
+      "自由重量區：≈ 100 sq ft（9.3 m²）/ 人",
+      "有氧設備後方安全距離：≥ 3 ft（0.9m）",
+      "Olympic Platform：8ft × 8ft（2.4m × 2.4m）",
+      "環境標準：溫度 20-22°C；濕度 50-60%"
+    ],
+    mnemonic:"設施安全三數字：100平方英尺/人、3英尺後方間距、8×8平台",
+    clinical:[
+      "心臟驟停的每分鐘存活率下降 10%，AED 的快速取用（< 5分鐘）是關鍵救命因素",
+      "訓練設施的感染控制：設備消毒程序、手部衛生設施，在術後族群訓練場所標準更嚴格",
+      "無障礙設施設計（ADA 規範）：需確保輪椅使用者、不同身體能力者均能安全使用設施"
+    ]
+  },
+  {
+    num:22, domain:4,
+    title:"設施運營與政策手冊",
+    pills:["風險管理","知情同意","緊急應變"],
+    concepts:[
+      "風險管理架構（Risk Management）：識別風險 → 評估風險 → 消除/降低風險 → 持續監控，四步驟循環",
+      "知情同意（Informed Consent）：受訓者在參與任何訓練前必須簽署，需涵蓋活動描述、潛在風險及替代方案",
+      "疏失（Negligence）的四要素：義務（Duty of Care）→ 違反義務（Breach）→ 因果關係（Causation）→ 損害（Damages）",
+      "CSCS 督導標準（Standard of Care）：必須以「相似情境下合理有能力的專業人員」的水準行事",
+      "緊急行動計畫（EAP）：需書面化、張貼於顯眼位置、涵蓋分工責任、每年至少演練一次",
+      "運動員資料保密性（Confidentiality）：醫療與訓練資料需依隱私法規保護，不得未授權揭露",
+      "事故報告（Incident Report）：任何事故發生後 24 小時內完成書面記錄，是重要的法律保護文件"
+    ],
+    exam:[
+      "疏失的四要素（Duty → Breach → Causation → Damages）",
+      "知情同意書的必要元素：活動說明、風險告知、自願參與聲明、簽名日期",
+      "EAP（緊急行動計畫）的核心組成：通報流程、急救責任分工、AED 位置",
+      "CSCS 法律義務的三大面向：合理督導、安全環境、適當指導",
+      "保密義務的例外情況：當個案存在傷害自己或他人的迫切風險時"
+    ],
+    formulas:[
+      "疏失成立：Duty + Breach + Causation + Damages（四者缺一不可）",
+      "Risk Matrix = Probability × Severity（風險評估矩陣）",
+      "EAP 演練頻率：每年至少 1 次全員演練",
+      "事故報告：24 小時內完成，保存至少 5-7 年（依地區法規）"
+    ],
+    mnemonic:"疏失四要素：義務→違反→因果→損害；EAP=書面+公告+分工+演練",
+    clinical:[
+      "心臟驟停的黃金救援時間：每延誤1分鐘除顫，存活率降低約10%，AED 可及性攸關生死",
+      "高風險訓練（Olympic Lifting、極限強度）需要更嚴格的督導比例和場地設備標準",
+      "書面事故報告在法律保護中至關重要：「沒有記錄 = 沒有發生」（No documentation = No defense）"
+    ]
+  },
+  {
+    num:23, domain:4,
+    title:"針對特殊人群的訓練",
+    pills:["青少年","高齡者","孕婦"],
+    concepts:[
+      "青少年運動員（Youth Athletes）：骨骺板（Growth Plate）未閉合，需避免過度壓縮負荷，技術指導優先於最大負荷",
+      "高齡族群（Older Adults ≥65歲）：肌少症（Sarcopenia）、骨質疏鬆、平衡能力下降，阻力訓練是最佳介入",
+      "孕婦運動：ACOG 建議 150 分鐘/週中等強度；禁忌包括：平臥位（>20週）、接觸性運動、高衝擊活動",
+      "肥胖族群：低衝擊活動優先（游泳、騎車、橢圓機），關注熱應激（Heat Stress）與關節負荷",
+      "糖尿病患者：阻力訓練顯著改善胰島素敏感性，需監控運動前後血糖；低血糖風險預防",
+      "女性運動員三聯症（Female Athlete Triad）：能量不足 → 月經失調（雌激素降低）→ 骨質疏鬆，三者互相關聯",
+      "障礙運動員（Para-athletes）：需根據功能限制調整訓練動作、設備與評估標準"
+    ],
+    exam:[
+      "青少年最大禁忌：骨骺板受傷風險，需避免過度壓縮負荷，1RM測試謹慎進行",
+      "高齡族群阻力訓練的主要目標：維持功能性力量與肌肉量，預防跌倒",
+      "孕婦運動的絕對禁忌症（胎盤前置、多胎妊娠、妊娠高血壓等）",
+      "女性運動員三聯症的識別：體重過輕、月經異常、骨折史三者組合",
+      "1型vs2型糖尿病的運動禁忌與注意事項差異"
+    ],
+    formulas:[
+      "肌少症診斷：四肢肌肉量指數（ASMI）男 <7.0、女 <5.5 kg/m²",
+      "骨質疏鬆症 T-score（DEXA）：≤ -2.5；骨質缺乏 -1.0 ~ -2.5",
+      "孕婦運動強度：RPE 12-14（Borg 20分量表），對話測試可正常對話",
+      "青少年訓練建議：從 2-3 次/週開始，技術成熟後才逐步提升強度"
+    ],
+    mnemonic:"特殊族群：青少年技術→老年人功能→孕婦安全→糖尿病監測血糖",
+    clinical:[
+      "女性的 Q 角（股四頭肌角）較大，膝外翻與 ACL 受傷風險高，需特別設計預防訓練",
+      "1型糖尿病運動員：運動前血糖 100-180 mg/dL 為安全範圍，低於此需先補充碳水化合物",
+      "高血壓患者的大重量阻力訓練：瓦式呼吸期間血壓可能短暫飆升至 300/150 mmHg，需謹慎評估"
+    ]
+  },
+  {
+    num:24, domain:4,
+    title:"運動測試的實作（案例研究）",
+    pills:["案例分析","考試策略","整合應用"],
+    concepts:[
+      "案例研究是 CSCS 考試第二部分的核心，測試在真實運動員情境中整合應用所有章節知識的能力",
+      "CSCS 考試結構：第一部分（科學基礎，90題，90分鐘）+ 第二部分（實際應用，95+10題，90分鐘）",
+      "典型案例解題流程：閱讀運動員背景 → 識別主要需求 → 選擇適合測試 → 解讀結果 → 制定訓練計畫",
+      "常見案例情境：球類運動員（籃球/足球）的賽季準備、田徑選手的爆發力提升、特殊人群的安全訓練",
+      "整合應用核心能力：週期化設計 + 動作選擇與排序 + 強度設定 + 恢復安排的系統化整合",
+      "CSCS 考試的「最佳答案」原則：多個選項看似正確時，選擇最符合 NSCA 官方立場和第五版內容的選項",
+      "考試通過標準：Scaled Score ≥ 70（非原始百分比），需分部通過（兩部分均需達標）"
+    ],
+    exam:[
+      "掌握整合應用能力是關鍵：每一章知識都應能對應到實際的課表設計或測試選擇決策",
+      "CSCS 考試藍圖（Content Outline）各領域的佔分比例需熟悉",
+      "答題策略：先讀題目和選項、找關鍵 CSCS 術語、排除明顯錯誤選項",
+      "高頻錯誤概念：混淆動作順序、強度範圍、休息時間與不同訓練目標的對應",
+      "考試前建議：完成至少 2-3 次完整模擬考試（在計時條件下）"
+    ],
+    formulas:[
+      "CSCS 通過標準：Scaled Score ≥ 70（兩部分均需通過）",
+      "第一部分：70題計分 + 20題試題研究 = 90題總計",
+      "第二部分：95題計分 + 10題試題研究 = 105題總計",
+      "考試有效期：通過後認證 3 年，需持續教育學分（CEU）維持"
+    ],
+    mnemonic:"考試策略：找CSCS關鍵詞→排除極端選項→選最符合NSCA立場的答案",
+    clinical:[
+      "備考建議：每章至少完成 30-50 道練習題，特別加強薄弱章節的重複複習",
+      "理解優先於死記：CSCS 考試偏向應用型，理解生理原理比背誦數字更有效",
+      "建議備考時程：初次備考建議 4-6 個月系統學習，加上每週模擬練習"
+    ]
+  }
+];
+
+// ─── STATE ───
+const readSet = new Set(JSON.parse(localStorage.getItem('cscs_warm_read')||'[]'));
+
+// ─── BUILD NAV ───
+function buildNav() {
+  const nav = document.getElementById('navList');
+  nav.innerHTML = '';
+  const dColors = ['','#c2611f','#9b6b9e','#2e7d6b','#b5472a'];
+  const dEnglish = ['','Exercise Science','Psychology & Nutrition','Testing & Evaluation','Program Design'];
+  DOMAINS.forEach(domain => {
+    const group = document.createElement('div');
+    group.className = 'domain-group';
+    group.dataset.domain = domain.id;
+
+    const label = document.createElement('div');
+    label.className = 'domain-label';
+    label.innerHTML = `<div class="domain-dot" style="background:${dColors[domain.id]}"></div><span style="color:${dColors[domain.id]}">${dEnglish[domain.id]}</span>`;
+    group.appendChild(label);
+
+    CHAPTERS.filter(c => c.domain === domain.id).forEach(ch => {
+      const a = document.createElement('a');
+      a.className = 'nav-item' + (readSet.has(ch.num) ? ' read' : '');
+      a.href = '#ch'+ch.num;
+      a.dataset.ch = ch.num;
+      a.innerHTML = `<span class="nav-num">${String(ch.num).padStart(2,'0')}</span><span class="nav-title">${ch.title}</span>`;
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+        a.classList.add('active');
+      });
+      group.appendChild(a);
+    });
+    nav.appendChild(group);
+  });
+}
+
+// ─── BUILD CARDS ───
+function buildCards() {
+  const area = document.getElementById('chaptersArea');
+  area.innerHTML = '';
+  const dColors = ['','#c2611f','#9b6b9e','#2e7d6b','#b5472a'];
+  const dNames = ['','運動科學','心理學與營養學','測試與評量','訓練計畫設計'];
+
+  DOMAINS.forEach(domain => {
+    const sec = document.createElement('div');
+    sec.className = 'domain-section';
+    sec.dataset.domain = domain.id;
+
+    const chs = CHAPTERS.filter(c=>c.domain===domain.id);
+    sec.innerHTML = `
+      <div class="domain-header">
+        <div class="domain-marker" style="background:${dColors[domain.id]}"></div>
+        <div>
+          <div class="domain-name">${domain.name}</div>
+          <div class="domain-en">${domain.en}</div>
+        </div>
+        <div class="domain-count">${chs.length} 章</div>
+      </div>
+      <div class="chapters-grid" id="grid-${domain.id}"></div>
+    `;
+    area.appendChild(sec);
+
+    const grid = sec.querySelector('.chapters-grid');
+    chs.forEach((ch, i) => {
+      const card = makeCard(ch, dNames[ch.domain]);
+      card.style.animationDelay = (i*0.05) + 's';
+      grid.appendChild(card);
+    });
+  });
+}
+
+function makeCard(ch, domainName) {
+  const card = document.createElement('div');
+  card.className = 'card' + (readSet.has(ch.num) ? ' read' : '');
+  card.dataset.domain = ch.domain;
+  card.dataset.ch = ch.num;
+  card.id = 'ch'+ch.num;
+
+  const pills = ch.pills.map(p=>`<span class="pill">${p}</span>`).join('');
+  const concepts = ch.concepts.map(c=>`<li>${c}</li>`).join('');
+  const exam = ch.exam.map(e=>`<li>${e}</li>`).join('');
+  const formulas = ch.formulas.map(f=>`<li>${f}</li>`).join('');
+  const clinical = ch.clinical.map(c=>`<li>${c}</li>`).join('');
+  const isDone = readSet.has(ch.num);
+
+  card.innerHTML = `
+    <div class="card-header" onclick="toggleCard(this.closest('.card'))">
+      <div class="card-num">Ch ${String(ch.num).padStart(2,'0')}</div>
+      <div class="card-title-wrap">
+        <div class="card-title">${ch.title}</div>
+        <div class="card-domain">${domainName}</div>
+      </div>
+      <div class="card-toggle">${isDone ? '−' : '+'}</div>
+    </div>
+    <div class="card-pills">${pills}</div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="section-box full">
+          <h4>📌 核心概念</h4>
+          <ul>${concepts}</ul>
+        </div>
+        <div class="section-box exam-box">
+          <h4>⭐ 考試重點</h4>
+          <ul>${exam}</ul>
+        </div>
+        <div class="section-box formula-box">
+          <h4>🔢 關鍵公式 / 數值</h4>
+          <ul>${formulas}</ul>
+        </div>
+        <div class="mnemonic-box">
+          <h4>💡 記憶口訣</h4>
+          <div class="mnemonic-text">${ch.mnemonic}</div>
+        </div>
+        <div class="section-box clinical-box full">
+          <h4>⚕ 臨床 / 實務應用</h4>
+          <ul>${clinical}</ul>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="read-btn ${isDone?'done':''}" id="rb${ch.num}" onclick="markRead(${ch.num})">
+          ${isDone ? '✓ 已讀完' : '標記已讀'}
+        </button>
+        <span>點擊追蹤學習進度</span>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('expanded');
+  document.querySelectorAll('.card.expanded').forEach(c => {
+    c.classList.remove('expanded');
+    c.querySelector('.card-toggle').textContent = '+';
+  });
+  if (!wasOpen) {
+    card.classList.add('expanded');
+    card.querySelector('.card-toggle').textContent = '−';
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+  }
+}
+
+function markRead(num) {
+  readSet.has(num) ? readSet.delete(num) : readSet.add(num);
+  localStorage.setItem('cscs_warm_read', JSON.stringify([...readSet]));
+  updateProgress();
+
+  const btn = document.getElementById('rb'+num);
+  const card = document.querySelector('[data-ch="'+num+'"]');
+  const done = readSet.has(num);
+  btn.className = 'read-btn' + (done?' done':'');
+  btn.textContent = done ? '✓ 已讀完' : '標記已讀';
+  card.classList.toggle('read', done);
+  const navItem = document.querySelector(`.nav-item[data-ch="${num}"]`);
+  if(navItem) navItem.classList.toggle('read', done);
+}
+
+function updateProgress() {
+  const n = readSet.size;
+  document.getElementById('progressText').textContent = `${n} / 24`;
+  document.getElementById('progressFill').style.width = (n/24*100)+'%';
+  document.getElementById('statRead').textContent = n;
+}
+
+function filterDomain(d, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.domain-section').forEach(s => {
+    s.classList.toggle('hidden', d!==0 && s.dataset.domain!=d);
+  });
+}
+
+document.getElementById('searchInput').addEventListener('input', function(){
+  const q = this.value.toLowerCase().trim();
+  if(!q){
+    document.querySelectorAll('.card').forEach(c=>c.classList.remove('hidden'));
+    document.querySelectorAll('.domain-section').forEach(s=>s.classList.remove('hidden'));
+    return;
+  }
+  document.querySelectorAll('.card').forEach(card=>{
+    const ch = CHAPTERS.find(c=>c.num==card.dataset.ch);
+    const txt = (ch.title+ch.pills.join('')+ch.concepts.join('')+ch.exam.join('')+ch.mnemonic).toLowerCase();
+    card.classList.toggle('hidden', !txt.includes(q));
+  });
+  document.querySelectorAll('.domain-section').forEach(sec=>{
+    const any = [...sec.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
+    sec.classList.toggle('hidden', !any);
+  });
+});
+
+buildNav();
+buildCards();
+updateProgress();
+</script>
+
+</body>
+</html>
